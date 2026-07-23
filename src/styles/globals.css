@@ -1,0 +1,291 @@
+/* Native-app interaction defaults: UI chrome should never become drag-selected. */
+html,
+body,
+body * {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none;
+}
+
+/* Raster and vector presentation assets are not draggable/selectable. */
+img,
+picture,
+svg,
+video,
+canvas,
+[role="img"] {
+  -webkit-user-drag: none;
+  user-drag: none;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none;
+}
+
+/* Decorative layers do not intercept pointer selection. */
+[aria-hidden="true"] {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
+
+/* Form and message controls retain the complete native editing experience. */
+input,
+textarea,
+select,
+[contenteditable="true"],
+[contenteditable="plaintext-only"] {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  -webkit-touch-callout: default;
+}
+
+/* Shared shimmer used by route, list, and card loading placeholders. */
+.liquid-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.liquid-skeleton::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.14) 48%, transparent 100%);
+  animation: liquid-skeleton-shimmer 1.65s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes liquid-skeleton-shimmer {
+  100% { transform: translateX(100%); }
+}
+
+/* Premium floating feedback layer. */
+[data-sonner-toaster] {
+  --normal-bg: rgba(9, 14, 29, 0.86);
+  --normal-text: #ffffff;
+  --normal-border: rgba(255, 255, 255, 0.12);
+}
+
+/* Sonner is mounted inside the phone frame, never against the browser viewport. */
+.mobile-toast-root [data-sonner-toaster] {
+  position: absolute !important;
+  z-index: 1 !important;
+  width: min(361px, calc(100% - 32px)) !important;
+  --width: min(361px, calc(100% - 32px)) !important;
+  pointer-events: auto;
+}
+
+.mobile-toast-root [data-sonner-toaster][data-x-position="center"] {
+  left: 16px !important;
+  right: 16px !important;
+  transform: none !important;
+}
+
+.mobile-toast-root [data-sonner-toaster][data-y-position="top"] {
+  top: calc(max(44px, env(safe-area-inset-top)) + 12px) !important;
+}
+
+[data-sonner-toast].premium-toast {
+  min-width: min(320px, calc(100vw - 32px));
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  border-radius: 20px !important;
+  background: rgba(9, 14, 29, 0.86) !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(28px) saturate(1.25);
+  -webkit-backdrop-filter: blur(28px) saturate(1.25);
+}
+
+[data-sonner-toast].premium-toast [data-title] {
+  font-weight: 700;
+  letter-spacing: -0.1px;
+}
+
+[data-sonner-toast].premium-toast .premium-toast-description,
+[data-sonner-toast].premium-toast [data-description] {
+  color: rgba(255, 255, 255, 0.55) !important;
+  font-weight: 500;
+}
+
+[data-sonner-toast].premium-toast [data-close-button] {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+[data-sonner-toast].feedback-toast {
+  padding-block: 12px !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.40), inset 0 1px 1px rgba(255, 255, 255, 0.12) !important;
+}
+
+[data-sonner-toast].feedback-toast [data-icon] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.20);
+}
+
+[data-sonner-toast].feedback-toast-error [data-icon] {
+  background: rgba(239, 68, 68, 0.11);
+  border-color: rgba(239, 68, 68, 0.20);
+}
+
+[data-sonner-toast].feedback-toast-loading [data-icon] {
+  background: rgba(37, 99, 235, 0.12);
+  border-color: rgba(37, 99, 235, 0.24);
+}
+
+/* Subtle native-like response for every interactive control. */
+button:not(:disabled),
+a[href],
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:not(:disabled):active,
+a[href]:active,
+[role="button"]:active {
+  transform: scale(0.975);
+}
+
+button:not(:disabled) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+button:not(:disabled)::after {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  content: "";
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.35);
+  border-radius: inherit;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 32%, transparent 70%);
+}
+
+button:not(:disabled):active::after {
+  animation: native-ripple 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.micro-card {
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1), border-color 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.micro-card:active {
+  transform: scale(0.992);
+}
+
+@media (hover: hover) {
+  .micro-card:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.page-enter {
+  animation: native-page-enter 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes native-ripple {
+  0% { opacity: 0; transform: scale(0.35); }
+  35% { opacity: 0.8; }
+  100% { opacity: 0; transform: scale(1.35); }
+}
+
+@keyframes native-page-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .micro-card,
+  .page-enter,
+  button:not(:disabled)::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Enhanced simulated haptic response for important existing actions. */
+.haptic-tap {
+  will-change: transform, filter;
+}
+
+.haptic-tap:active {
+  animation: simulated-haptic-press 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  filter: brightness(1.12) saturate(1.08) drop-shadow(0 0 10px rgba(96, 165, 250, 0.16));
+}
+
+@keyframes simulated-haptic-press {
+  0% { transform: scale(1) translateX(0); }
+  30% { transform: scale(0.945) translateX(0); }
+  52% { transform: scale(0.968) translateX(-0.45px); }
+  70% { transform: scale(0.962) translateX(0.45px); }
+  100% { transform: scale(0.98) translateX(0); }
+}
+
+/* Keep the toast card within the in-frame toaster width on every viewport size. */
+.mobile-toast-root [data-sonner-toast].premium-toast {
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
+/* Admin-only responsive safeguards: the customer mobile app remains unaffected. */
+.admin-dashboard {
+  min-width: 0;
+}
+
+.admin-dashboard .admin-page {
+  min-width: 0;
+}
+
+.admin-dashboard .admin-page .overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-inline: contain;
+}
+
+.admin-dashboard .admin-page table {
+  min-width: 680px;
+}
+
+@media (max-width: 1023px) {
+  .admin-dashboard .admin-page .grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .admin-dashboard .admin-page [class~="lg:col-span-2"] {
+    grid-column: span 1 / span 1 !important;
+  }
+
+  .admin-dashboard .admin-page :is(.h-\[520px\], .h-\[500px\]) {
+    height: min(58dvh, 420px) !important;
+  }
+
+  .admin-dashboard .admin-page :is(.text-3xl, .text-4xl) {
+    letter-spacing: -0.02em;
+  }
+
+  .admin-dashboard .admin-page table {
+    min-width: 640px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .admin-dashboard .admin-page [class~="items-end"][class~="justify-between"] {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .admin-dashboard .admin-page h2.text-3xl {
+    font-size: 1.75rem;
+    line-height: 1.12;
+  }
+
+  .admin-dashboard .admin-page .recharts-responsive-container {
+    min-width: 0 !important;
+  }
+}
